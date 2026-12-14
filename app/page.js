@@ -1,11 +1,10 @@
-import HomeHeader from "@/components/home/HomeHeader";
 import HomeHero from "@/components/home/HomeHero";
-import About from "@/components/About";
-import Services from "@/components/Services";
-import Work from "@/components/Work";
-import FAQ from "@/components/CommonFaq";
-import Contact from "@/components/Contact";
-import WhoIHelp from "@/components/WhoIHelp";
+import HomeAbout from "@/components/home/HomeAbout";
+import HomeServices from "@/components/home/HomeServices";
+import HomeWho from "@/components/home/HomeWho";
+import HomeWork from "@/components/home/HomeWork";
+import HomeFaq from "@/components/home/HomeFaq";
+import HomeContact from "@/components/home/HomeContact";
 import { personJsonLd, websiteJsonLd, faqJsonLd } from "@/lib/seo";
 import { homeFaqs } from "@/lib/faqs";
 
@@ -16,15 +15,14 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="bg-transparent min-h-screen">
-      <HomeHeader />
       <HomeHero />
-      <About />
-      <Services />
-      <WhoIHelp />
-      <Work limit={6} showFilters={false} />
+      <HomeAbout />
+      <HomeServices />
+      <HomeWork />
+      <HomeWho />
       {/* Reviews section stays hidden until genuine client reviews are available (components/Reviews.jsx) */}
-      <FAQ />
-      <Contact />
+      <HomeFaq />
+      <HomeContact />
 
       {/* Person + WebSite structured data */}
       <script

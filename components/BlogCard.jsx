@@ -4,10 +4,10 @@ import Link from "next/link";
 export default function BlogCard({ post }) {
   return (
     <article className="group flex h-full flex-col border border-black/10 bg-white p-6 transition-colors duration-300 hover:border-black md:p-8">
-      <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#D4AF37]">
+      <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#2F4B3A]">
         {post.category}
       </p>
-      <h2 className="mb-3 text-2xl font-black leading-tight tracking-tight transition-colors group-hover:text-[#D4AF37]">
+      <h2 className="mb-3 text-2xl font-black leading-tight tracking-tight transition-colors group-hover:text-[#2F4B3A]">
         <Link href={`/blog/${post.slug}`}>{post.title}</Link>
       </h2>
       <p className="mb-6 flex-grow text-sm font-medium leading-relaxed text-black/60">{post.excerpt}</p>

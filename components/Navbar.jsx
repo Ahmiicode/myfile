@@ -68,7 +68,7 @@ const Navbar = () => {
             >
               <div className="text-xl md:text-2xl font-black tracking-tighter text-black uppercase flex items-center">
                 Builds
-                <span className="text-transparent transition-colors duration-300 group-hover:text-[#D4AF37]" style={{ WebkitTextStroke: '1px black' }}>
+                <span className="text-transparent transition-colors duration-300 group-hover:text-[#2F4B3A]" style={{ WebkitTextStroke: '1px black' }}>
                   byahmad.
                 </span>
               </div>
@@ -88,7 +88,7 @@ const Navbar = () => {
                   {item.name}
                   {/* Minimal Gold Underline (full width when active) */}
                   <span
-                    className={`absolute -bottom-2 left-0 h-[2px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full ${
+                    className={`absolute -bottom-2 left-0 h-[2px] bg-[#2F4B3A] transition-all duration-300 group-hover:w-full ${
                       isActive(item.href) ? "w-full" : "w-0"
                     }`}
                   />
@@ -104,7 +104,7 @@ const Navbar = () => {
                 href="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`hidden md:flex items-center gap-2 border border-black px-6 py-3 text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${
-                  isMenuOpen ? "bg-white text-black" : "bg-black text-white hover:bg-[#D4AF37] hover:border-[#D4AF37] hover:text-black"
+                  isMenuOpen ? "bg-white text-black" : "bg-black text-white hover:bg-[#2F4B3A] hover:border-[#2F4B3A] hover:text-black"
                 }`}
               >
                 Let&apos;s Work Together <ArrowUpRight className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ const Navbar = () => {
             <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
 
             <div className="relative z-10 flex flex-col gap-3 sm:gap-5 mt-8">
-              <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.4em] mb-4">
+              <span className="text-[#2F4B3A] text-[10px] font-black uppercase tracking-[0.4em] mb-4">
                 Navigation
               </span>
               
@@ -154,7 +154,7 @@ const Navbar = () => {
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`group text-4xl sm:text-6xl font-black tracking-tighter uppercase flex items-center gap-4 transition-colors ${isActive(item.href) ? "text-[#D4AF37]" : "text-white"}`}
+                    className={`group text-4xl sm:text-6xl font-black tracking-tighter uppercase flex items-center gap-4 transition-colors ${isActive(item.href) ? "text-[#2F4B3A]" : "text-white"}`}
                   >
                     {/* Hover Outline Effect */}
                     <span className="group-active:text-transparent group-active:stroke-text transition-all duration-300" style={{ WebkitTextStroke: '1px white' }}>
@@ -173,7 +173,7 @@ const Navbar = () => {
                 <Link
                   href="/contact"
                   onClick={() => setIsMenuOpen(false)}
-                  className="inline-flex items-center gap-3 border border-[#D4AF37] text-[#D4AF37] px-8 py-5 font-bold uppercase tracking-widest text-[11px] hover:bg-[#D4AF37] hover:text-black transition-colors duration-300"
+                  className="inline-flex items-center gap-3 border border-[#2F4B3A] text-[#2F4B3A] px-8 py-5 font-bold uppercase tracking-widest text-[11px] hover:bg-[#2F4B3A] hover:text-black transition-colors duration-300"
                 >
                   Let&apos;s Work Together <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -187,7 +187,7 @@ const Navbar = () => {
                 className="mt-10 border-t border-white/10 pt-8"
               >
                 <p className="text-[9px] font-bold text-white/30 uppercase tracking-[0.3em] mb-2">Direct Line</p>
-                <a href="mailto:ahmednaeem0710@gmail.com" className="text-white text-sm hover:text-[#D4AF37] transition-colors">ahmednaeem0710@gmail.com</a>
+                <a href="mailto:ahmednaeem0710@gmail.com" className="text-white text-sm hover:text-[#2F4B3A] transition-colors">ahmednaeem0710@gmail.com</a>
               </motion.div>
             </div>
           </motion.div>

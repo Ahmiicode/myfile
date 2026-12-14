@@ -1,19 +1,15 @@
-'use client';
-
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
-import FloatingNav from "@/components/home/FloatingNav";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-// Shared page chrome: footer, bottom floating navigation and WhatsApp button on every page.
+// Shared page chrome: header on top of every page, footer and WhatsApp button below.
 export default function SiteChrome({ children }) {
   return (
     <>
+      <SiteHeader />
       {children}
-      <div className="bg-[#050505] pb-20">
-        <Footer />
-      </div>
-      <FloatingNav />
-      <WhatsAppButton className="bottom-24 left-4 md:bottom-6 md:left-6" />
+      <Footer />
+      <WhatsAppButton className="bottom-6 left-6" />
     </>
   );
 }

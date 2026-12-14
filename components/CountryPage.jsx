@@ -29,7 +29,7 @@ export default function CountryPage({ slug, page }) {
         {page.intro}
       </PageHero>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-8 text-3xl font-black uppercase leading-[0.95] tracking-tighter md:text-4xl">{page.why.heading}</h2>
           <div className="space-y-5 text-base font-medium leading-relaxed text-black/70 md:text-lg">
@@ -40,7 +40,7 @@ export default function CountryPage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 border-b-2 border-black pb-6 text-3xl font-black uppercase tracking-tighter md:text-4xl">
             What matters for {page.short} projects
@@ -56,7 +56,7 @@ export default function CountryPage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-black uppercase tracking-tighter md:text-4xl">Services I can help with</h2>
           <ul className="flex flex-wrap gap-3">
@@ -74,13 +74,13 @@ export default function CountryPage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-black uppercase tracking-tighter md:text-4xl">How a project works</h2>
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="border-l border-black/10 pl-6">
-                <span className="text-[10px] font-black text-[#D4AF37]">0{i + 1}</span>
+                <span className="text-[10px] font-black text-[#2F4B3A]">0{i + 1}</span>
                 <h3 className="mb-2 mt-2 text-lg font-black">{s.title}</h3>
                 <p className="text-sm font-medium leading-relaxed text-black/60">{s.text}</p>
               </li>
@@ -88,11 +88,11 @@ export default function CountryPage({ slug, page }) {
           </ol>
           <p className="mt-12 max-w-3xl text-sm font-medium leading-relaxed text-black/60">
             I work remotely from Pakistan and don&apos;t have offices abroad. Read more about{" "}
-            <Link href="/remote-web-developer" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+            <Link href="/remote-web-developer" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
               working with a remote web developer
             </Link>
             , or see my{" "}
-            <Link href="/portfolio" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+            <Link href="/portfolio" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
               portfolio
             </Link>
             .
@@ -100,21 +100,21 @@ export default function CountryPage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-4xl">
           <FaqGroups groups={[{ title: `${page.country} FAQs`, items: page.faqs }]} />
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-12 md:px-[10%]">
+      <section className="bg-[#F3F0E8] px-6 py-12 md:px-[10%]">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-4 text-[11px] font-black uppercase tracking-[0.3em] text-[#D4AF37]">Other markets</h2>
+          <h2 className="mb-4 text-[11px] font-black uppercase tracking-[0.3em] text-[#2F4B3A]">Other markets</h2>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
             {countrySlugs
               .filter((s) => s !== slug)
               .map((s) => (
                 <li key={s}>
-                  <Link href={`/${s}`} className="underline decoration-[#D4AF37] decoration-2 underline-offset-4 hover:text-[#D4AF37]">
+                  <Link href={`/${s}`} className="underline decoration-[#2F4B3A] decoration-2 underline-offset-4 hover:text-[#2F4B3A]">
                     {countryPages[s].country}
                   </Link>
                 </li>

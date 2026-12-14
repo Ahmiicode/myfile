@@ -8,9 +8,9 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#FAFAFA] px-6 text-black">
+    <main className="min-h-screen flex items-center justify-center bg-[#F3F0E8] px-6 text-black">
       <div className="max-w-xl text-center">
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D4AF37] mb-4">
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2F4B3A] mb-4">
           Error 404
         </p>
         <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9]">
@@ -22,7 +22,7 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="bg-black px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-[#D4AF37] hover:text-black"
+            className="bg-black px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-[#2F4B3A] hover:text-black"
           >
             Back to Home
           </Link>

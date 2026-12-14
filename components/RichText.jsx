@@ -10,7 +10,7 @@ export default function RichText({ text }) {
       <Link
         key={i}
         href={m[2]}
-        className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4"
+        className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4"
       >
         {m[1]}
       </Link>

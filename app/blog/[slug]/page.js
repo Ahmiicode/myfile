@@ -49,9 +49,9 @@ export default async function BlogPostPage({ params }) {
         By {SITE.name} · <time dateTime={post.date}>{post.date}</time> · {post.readingTime}
       </PageHero>
 
-      <article className="bg-white px-6 py-16 md:px-[10%] md:py-24">
+      <article className="bg-[#F8F6F1] px-6 py-16 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-12 border-2 border-black bg-[#FAFAFA] p-6 shadow-[6px_6px_0_#D4AF37]">
+          <div className="mb-12 border border-black/20 bg-[#F3F0E8] p-6 shadow-sm">
             <h2 className="mb-3 text-xs font-black uppercase tracking-[0.3em]">Key takeaways</h2>
             <ul className="list-disc space-y-2 pl-5 text-sm font-medium leading-relaxed text-black/75">
               {post.takeaways.map((t) => (
@@ -81,13 +81,13 @@ export default async function BlogPostPage({ params }) {
       </article>
 
       {more.length > 0 && (
-        <section className="border-t border-black/10 bg-[#FAFAFA] px-6 py-16 md:px-[10%]">
+        <section className="border-t border-black/10 bg-[#F3F0E8] px-6 py-16 md:px-[10%]">
           <div className="mx-auto max-w-3xl">
             <h2 className="mb-6 text-xl font-black uppercase tracking-tight">More articles</h2>
             <ul className="space-y-3">
               {more.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}`} className="font-bold underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+                  <Link href={`/blog/${p.slug}`} className="font-bold underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
                     {p.title}
                   </Link>
                 </li>

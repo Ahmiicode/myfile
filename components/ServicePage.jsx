@@ -7,7 +7,7 @@ import { servicePages } from "@/lib/servicePages";
 import { faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 const link =
-  "font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4 hover:text-[#D4AF37]";
+  "font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4 hover:text-[#2F4B3A]";
 
 export default function ServicePage({ slug, page }) {
   const path = `/${slug}`;
@@ -25,7 +25,7 @@ export default function ServicePage({ slug, page }) {
         {page.intro}
       </PageHero>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-8 text-3xl font-black uppercase leading-[0.95] tracking-tighter md:text-4xl">
             {page.problem.heading}
@@ -38,7 +38,7 @@ export default function ServicePage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 border-b-2 border-black pb-6 text-3xl font-black uppercase tracking-tighter md:text-4xl">
             {page.build.heading}
@@ -54,13 +54,13 @@ export default function ServicePage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
           <div>
             <h2 className="mb-8 text-3xl font-black uppercase tracking-tighter md:text-4xl">Business benefits</h2>
             <ul className="space-y-6">
               {page.benefits.map((b) => (
-                <li key={b.title} className="border-l-2 border-[#D4AF37] pl-5">
+                <li key={b.title} className="border-l-2 border-[#2F4B3A] pl-5">
                   <h3 className="mb-1 text-lg font-black">{b.title}</h3>
                   <p className="text-sm font-medium leading-relaxed text-black/60">{b.text}</p>
                 </li>
@@ -71,7 +71,7 @@ export default function ServicePage({ slug, page }) {
             <h2 className="mb-8 text-3xl font-black uppercase tracking-tighter md:text-4xl">{page.fit.heading}</h2>
             <ul className="space-y-4">
               {page.fit.items.map((i) => (
-                <li key={i} className="border border-black/10 bg-[#FAFAFA] p-5 text-sm font-medium leading-relaxed text-black/70">
+                <li key={i} className="border border-black/10 bg-[#F3F0E8] p-5 text-sm font-medium leading-relaxed text-black/70">
                   {i}
                 </li>
               ))}
@@ -80,13 +80,13 @@ export default function ServicePage({ slug, page }) {
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-black uppercase tracking-tighter md:text-4xl">How a project works</h2>
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {page.process.map((s, i) => (
               <li key={s.title} className="border-l border-black/10 pl-6">
-                <span className="text-[10px] font-black text-[#D4AF37]">0{i + 1}</span>
+                <span className="text-[10px] font-black text-[#2F4B3A]">0{i + 1}</span>
                 <h3 className="mb-2 mt-2 text-lg font-black">{s.title}</h3>
                 <p className="text-sm font-medium leading-relaxed text-black/60">{s.text}</p>
               </li>
@@ -105,15 +105,15 @@ export default function ServicePage({ slug, page }) {
 
       <RelatedProjects titles={page.projects} />
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-4xl">
           <FaqGroups groups={[{ title: `${page.name} FAQs`, items: page.faqs }]} />
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-16 md:px-[10%]">
+      <section className="bg-[#F3F0E8] px-6 py-16 md:px-[10%]">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-6 text-[11px] font-black uppercase tracking-[0.3em] text-[#D4AF37]">Related services</h2>
+          <h2 className="mb-6 text-[11px] font-black uppercase tracking-[0.3em] text-[#2F4B3A]">Related services</h2>
           <ul className="flex flex-wrap gap-3">
             {page.related.map((r) => (
               <li key={r}>
@@ -128,7 +128,7 @@ export default function ServicePage({ slug, page }) {
             <li>
               <Link
                 href="/services"
-                className="inline-block px-5 py-3 text-xs font-bold uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4"
+                className="inline-block px-5 py-3 text-xs font-bold uppercase tracking-widest underline decoration-[#2F4B3A] decoration-2 underline-offset-4"
               >
                 All services
               </Link>

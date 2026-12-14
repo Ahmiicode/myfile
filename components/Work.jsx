@@ -22,7 +22,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
   return (
     <section
       id={showHeading ? "work" : undefined}
-      className="relative w-full bg-[#FAFAFA] px-0 md:px-6 py-24 md:py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#D4AF37] selection:text-white"
+      className="relative w-full bg-[#F3F0E8] px-0 md:px-6 py-24 md:py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#2F4B3A] selection:text-white"
     >
       <div className="mx-auto w-full max-w-7xl">
         
@@ -35,7 +35,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D4AF37] mb-4 md:mb-6"
+              className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2F4B3A] mb-4 md:mb-6"
             >
               Portfolio
             </motion.p>
@@ -72,7 +72,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
                 {activeTab === cat && (
                   <motion.div
                     layoutId="workTab"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D4AF37]"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2F4B3A]"
                   />
                 )}
               </button>
@@ -105,7 +105,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
                 >
                   
                   {/* IMAGE CONTAINER */}
-                  <div className="relative w-full aspect-[4/3] bg-gray-50 overflow-hidden mb-6 md:mb-8 border border-black/10 transition-all duration-300 group-hover:border-black">
+                  <div className="relative w-full aspect-[4/3] bg-[#F3F0E8] overflow-hidden mb-6 md:mb-8 border border-black/10 transition-all duration-300 group-hover:border-black">
                     
                     {/* Floating Number */}
                     <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 text-2xl md:text-3xl font-black text-black/15 select-none">
@@ -123,7 +123,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
                     
                     {/* Hover Overlay Prompt */}
                     <div className="absolute inset-0 items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] z-20 hidden md:flex">
-                      <span className="flex items-center gap-3 bg-black px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-black transition-colors shadow-2xl">
+                      <span className="flex items-center gap-3 bg-black px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-[#2F4B3A] hover:text-black transition-colors shadow-2xl">
                         Quick Inspect <ArrowUpRight className="w-4 h-4" />
                       </span>
                     </div>
@@ -138,7 +138,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
                       </span>
                     </div>
 
-                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-black tracking-tight leading-[1.1] mb-3 md:mb-4 group-hover:text-[#D4AF37] transition-colors duration-300">
+                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-black tracking-tight leading-[1.1] mb-3 md:mb-4 group-hover:text-[#2F4B3A] transition-colors duration-300">
                       {project.title}
                     </h3>
 
@@ -185,7 +185,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
             className="w-full py-20 flex flex-col items-center text-center px-6"
           >
             <p className="text-xl md:text-2xl font-black text-black/20 uppercase tracking-widest">No Projects found in this category.</p>
-            <button onClick={() => setActiveTab("All")} className="mt-6 text-[10px] font-bold uppercase tracking-widest text-[#D4AF37] border-b border-[#D4AF37] pb-1">
+            <button onClick={() => setActiveTab("All")} className="mt-6 text-[10px] font-bold uppercase tracking-widest text-[#2F4B3A] border-b border-[#2F4B3A] pb-1">
               View All Works
             </button>
           </motion.div>
@@ -214,13 +214,13 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center bg-black text-white transition-all hover:bg-[#D4AF37] hover:text-black z-30"
+                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center bg-black text-white transition-all hover:bg-[#2F4B3A] hover:text-black z-30"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Category & Title */}
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#D4AF37] mb-2">
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#2F4B3A] mb-2">
                 {selectedProject.category} Case Study
               </p>
               <h3 className="text-3xl md:text-4xl font-black tracking-tight uppercase">
@@ -228,7 +228,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
               </h3>
 
               {/* Modal Preview Image */}
-              <div className="relative mt-6 h-64 md:h-80 w-full bg-gray-50 border border-black/10 overflow-hidden">
+              <div className="relative mt-6 h-64 md:h-80 w-full bg-[#F3F0E8] border border-black/10 overflow-hidden">
                 <Image
                   src={selectedProject.bgImage}
                   alt={`${selectedProject.title} – website screenshot`}
@@ -272,7 +272,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
                     href={selectedProject.liveSite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 bg-black px-8 py-4 text-xs font-black uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-black transition-all shadow-xl w-full sm:w-auto"
+                    className="flex items-center justify-center gap-3 bg-black px-8 py-4 text-xs font-black uppercase tracking-widest text-white hover:bg-[#2F4B3A] hover:text-black transition-all shadow-xl w-full sm:w-auto"
                   >
                     <span>Launch Live Project</span>
                     <ArrowUpRight className="w-4 h-4" />

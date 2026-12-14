@@ -18,7 +18,7 @@ const FAQ = () => {
   return (
     <section
       id="faq"
-      className="relative w-full bg-[#FAFAFA] px-6 py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#D4AF37] selection:text-white"
+      className="relative w-full bg-[#F3F0E8] px-6 py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#2F4B3A] selection:text-white"
     >
       <div className="mx-auto w-full max-w-7xl flex flex-col lg:flex-row gap-16 lg:gap-24">
         
@@ -28,7 +28,7 @@ const FAQ = () => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D4AF37] mb-6"
+            className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2F4B3A] mb-6"
           >
             Common Queries
           </motion.p>
@@ -50,7 +50,7 @@ const FAQ = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="mt-8 max-w-sm text-sm font-bold text-black/50 leading-relaxed uppercase tracking-widest border-l-2 border-[#D4AF37] pl-4"
+            className="mt-8 max-w-sm text-sm font-bold text-black/50 leading-relaxed uppercase tracking-widest border-l-2 border-[#2F4B3A] pl-4"
           >
             Everything you need to know about my workflow, tech stack, and how we collaborate.
           </motion.p>
@@ -78,12 +78,12 @@ const FAQ = () => {
                 >
                   <div className="flex items-center gap-6 md:gap-10">
                     {/* Brutalist Numbering */}
-                    <span className={`text-sm md:text-lg font-black transition-colors duration-300 ${isOpen ? 'text-[#D4AF37]' : 'text-black/30 group-hover:text-black'}`}>
+                    <span className={`text-sm md:text-lg font-black transition-colors duration-300 ${isOpen ? 'text-[#2F4B3A]' : 'text-black/30 group-hover:text-black'}`}>
                       /{num}
                     </span>
                     
                     {/* Question with Hover Indent Effect */}
-                    <h3 className={`text-xl md:text-3xl font-black tracking-tight uppercase transition-all duration-300 ${isOpen ? 'text-[#D4AF37] pl-2' : 'text-black group-hover:pl-2'}`}>
+                    <h3 className={`text-xl md:text-3xl font-black tracking-tight uppercase transition-all duration-300 ${isOpen ? 'text-[#2F4B3A] pl-2' : 'text-black group-hover:pl-2'}`}>
                       {faq.question}
                     </h3>
                   </div>
@@ -96,12 +96,12 @@ const FAQ = () => {
                       className="absolute w-full h-[2.5px] bg-black"
                     />
                     <motion.span 
-                      animate={{ rotate: isOpen ? 225 : 90, backgroundColor: isOpen ? '#D4AF37' : '#000' }}
+                      animate={{ rotate: isOpen ? 225 : 90, backgroundColor: isOpen ? '#2F4B3A' : '#000' }}
                       transition={{ duration: 0.4, ease: "easeInOut" }}
                       className="absolute w-full h-[2.5px] bg-black"
                     />
                      <motion.span 
-                      animate={{ rotate: isOpen ? 135 : 90, opacity: isOpen ? 1 : 0, backgroundColor: isOpen ? '#D4AF37' : '#000' }}
+                      animate={{ rotate: isOpen ? 135 : 90, opacity: isOpen ? 1 : 0, backgroundColor: isOpen ? '#2F4B3A' : '#000' }}
                       transition={{ duration: 0.4, ease: "easeInOut" }}
                       className="absolute w-full h-[2.5px]"
                     />
@@ -129,7 +129,7 @@ const FAQ = () => {
           })}
           <Link
             href="/faq"
-            className="mt-8 self-start text-[11px] font-black uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#D4AF37]"
+            className="mt-8 self-start text-[11px] font-black uppercase tracking-widest underline decoration-[#2F4B3A] decoration-2 underline-offset-4 transition-colors hover:text-[#2F4B3A]"
           >
             See all FAQs
           </Link>

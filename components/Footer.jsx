@@ -29,19 +29,19 @@ const socials = [
 // Minimal footer: brand + email, page links, socials, copyright.
 export default function Footer() {
   return (
-    <footer className="bg-[#050505] px-6 pb-8 pt-16 text-white selection:bg-[#D4AF37] selection:text-black md:px-12">
+    <footer className="border-t border-black/10 bg-[#F3F0E8] px-6 pb-8 pt-16 text-black selection:bg-[#2F4B3A] selection:text-white md:px-12">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-2xl font-black tracking-tighter">
-              Builds<span className="text-[#D4AF37]">ByAhmad</span>
+              Builds<span className="text-[#2F4B3A]">ByAhmad</span>
             </p>
-            <p className="mt-2 max-w-xs text-sm font-medium leading-relaxed text-white/50">
+            <p className="mt-2 max-w-xs text-sm font-medium leading-relaxed text-black/55">
               MERN stack web developer building websites and custom software for clients worldwide.
             </p>
             <a
               href="mailto:ahmednaeem0710@gmail.com"
-              className="mt-5 inline-block break-all text-sm font-bold text-white transition-colors hover:text-[#D4AF37]"
+              className="mt-5 inline-block break-all text-sm font-semibold text-black transition-colors hover:text-[#2F4B3A]"
             >
               ahmednaeem0710@gmail.com
             </a>
@@ -52,7 +52,7 @@ export default function Footer() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-xs font-bold uppercase tracking-[0.15em] text-white/60 transition-colors hover:text-[#D4AF37]"
+                className="text-sm font-medium text-black/60 transition-colors hover:text-[#2F4B3A]"
               >
                 {l.name}
               </Link>
@@ -60,11 +60,11 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-[11px] font-medium text-white/40 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-black/10 pt-6 text-[11px] font-medium text-black/45 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Builds By Ahmad</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             {markets.map((m) => (
-              <Link key={m.href} href={m.href} className="transition-colors hover:text-[#D4AF37]">
+              <Link key={m.href} href={m.href} className="transition-colors hover:text-[#2F4B3A]">
                 Web Developer {m.name}
               </Link>
             ))}
@@ -76,7 +76,7 @@ export default function Footer() {
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold uppercase tracking-[0.15em] transition-colors hover:text-[#D4AF37]"
+                  className="font-medium transition-colors hover:text-[#2F4B3A]"
                 >
                   {s.name}
                 </a>

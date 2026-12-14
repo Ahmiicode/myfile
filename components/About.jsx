@@ -29,14 +29,14 @@ const toolNames = ["VS Code", "Firebase", "MongoDB", "Figma", "Git"];
 
 const About = () => {
   return (
-    <section id="about" className="relative w-full bg-[#FAFAFA] pt-32 pb-40 overflow-hidden selection:bg-[#D4AF37] selection:text-white">
+    <section id="about" className="relative w-full bg-[#F3F0E8] pt-32 pb-40 overflow-hidden selection:bg-[#2F4B3A] selection:text-white">
       
       <div className="relative mx-auto w-full max-w-7xl px-6 lg:px-12">
         
         {/* Editorial Title Area */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-black pb-8 mb-20 gap-8">
           <div className="flex flex-col">
-            <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.3em] mb-4">
+            <span className="text-[#2F4B3A] text-[10px] font-black uppercase tracking-[0.3em] mb-4">
               Professional Standard
             </span>
             <h2 className="text-5xl md:text-7xl font-black text-black tracking-tighter leading-[0.9]">
@@ -65,13 +65,13 @@ const About = () => {
                 Hi, I'm Ahmad. With over 4 years of hands-on experience, I specialize in full-stack web development and e-commerce solutions.
               </p>
               <p className="mb-6">
-                My philosophy is straightforward: write extremely clean code, communicate transparently, and <strong className="text-black bg-[#D4AF37]/20 px-1">deliver projects faster than expected</strong>.
+                My philosophy is straightforward: write extremely clean code, communicate transparently, and <strong className="text-black bg-[#2F4B3A]/20 px-1">deliver projects faster than expected</strong>.
               </p>
               <p className="mb-6">
                 I understand that as a business owner, you don't just want a website—you want a reliable digital asset. You need a developer who understands your vision, replies on time, and executes flawlessly. 
               </p>
               <p>
-                Whether I am engineering a complex web application using the <strong className="text-black underline decoration-[#D4AF37] decoration-2">MERN stack & Next.js</strong>, or designing high-converting WordPress and Shopify stores, I take full ownership of the technical process so you can focus entirely on scaling your business.
+                Whether I am engineering a complex web application using the <strong className="text-black underline decoration-[#2F4B3A] decoration-2">MERN stack & Next.js</strong>, or designing high-converting WordPress and Shopify stores, I take full ownership of the technical process so you can focus entirely on scaling your business.
               </p>
             </motion.div>
 
@@ -91,7 +91,7 @@ const About = () => {
             </motion.div>
             <Link
               href="/about"
-              className="mt-8 inline-block text-[11px] font-black uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#D4AF37]"
+              className="mt-8 inline-block text-[11px] font-black uppercase tracking-widest underline decoration-[#2F4B3A] decoration-2 underline-offset-4 transition-colors hover:text-[#2F4B3A]"
             >
               Read more about me
             </Link>
@@ -106,10 +106,10 @@ const About = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="relative pl-8 md:pl-12 border-l border-black/10 hover:border-[#D4AF37] transition-colors duration-500 group"
+                className="relative pl-8 md:pl-12 border-l border-black/10 hover:border-[#2F4B3A] transition-colors duration-500 group"
               >
-                <span className="absolute left-[-2px] top-0 h-full w-[3px] bg-[#D4AF37] scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-500"></span>
-                <span className="absolute -left-8 md:-left-12 top-0 text-[10px] font-black text-black/20 group-hover:text-[#D4AF37] transition-colors">
+                <span className="absolute left-[-2px] top-0 h-full w-[3px] bg-[#2F4B3A] scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-500"></span>
+                <span className="absolute -left-8 md:-left-12 top-0 text-[10px] font-black text-black/20 group-hover:text-[#2F4B3A] transition-colors">
                   {item.number}
                 </span>
                 

@@ -11,7 +11,7 @@ export default function FaqGroups({ groups }) {
             {group.items.map((faq) => (
               <details key={faq.question} className="group border-b border-black/10">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-lg font-black tracking-tight transition-colors group-open:text-[#D4AF37] md:text-xl">
+                  <h3 className="text-lg font-black tracking-tight transition-colors group-open:text-[#2F4B3A] md:text-xl">
                     {faq.question}
                   </h3>
                   <span

@@ -55,7 +55,7 @@ const Reviews = () => {
   return (
     <section
       id="reviews"
-      className="relative w-full bg-white px-6 md:px-[10%] py-20 md:py-28 text-black overflow-hidden"
+      className="relative w-full bg-[#F8F6F1] px-6 md:px-[10%] py-20 md:py-28 text-black overflow-hidden"
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="border-b-2 border-black pb-8 mb-10 md:mb-14">
@@ -63,7 +63,7 @@ const Reviews = () => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D4AF37] mb-4"
+            className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2F4B3A] mb-4"
           >
             Testimonials
           </motion.p>
@@ -88,12 +88,12 @@ const Reviews = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="flex flex-col border border-black/10 bg-[#FAFAFA] p-6 md:p-8 transition-colors duration-300 hover:border-black"
+              className="flex flex-col border border-black/10 bg-[#F3F0E8] p-6 md:p-8 transition-colors duration-300 hover:border-black"
             >
-              <Quote className="w-6 h-6 text-[#D4AF37] mb-4" />
+              <Quote className="w-6 h-6 text-[#2F4B3A] mb-4" />
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: r.rating }).map((_, s) => (
-                  <Star key={s} className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
+                  <Star key={s} className="w-4 h-4 fill-[#2F4B3A] text-[#2F4B3A]" />
                 ))}
               </div>
               <p className="text-sm font-medium leading-relaxed text-black/70 mb-6 flex-grow">
@@ -101,7 +101,7 @@ const Reviews = () => {
               </p>
               <div className="border-t border-black/10 pt-4">
                 <p className="text-sm font-black uppercase tracking-wide">{r.project}</p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#D4AF37] mt-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#2F4B3A] mt-1">
                   {workData.find((w) => w.title === r.project)?.category}
                 </p>
               </div>

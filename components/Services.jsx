@@ -31,7 +31,7 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="relative w-full bg-[#FAFAFA] px-6 py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#D4AF37] selection:text-white"
+      className="relative w-full bg-[#F3F0E8] px-6 py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#2F4B3A] selection:text-white"
     >
       <div className="mx-auto w-full max-w-7xl">
         
@@ -42,7 +42,7 @@ const Services = () => {
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D4AF37] mb-6 block"
+              className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2F4B3A] mb-6 block"
             >
               My Expertise
             </motion.p>
@@ -83,7 +83,7 @@ const Services = () => {
               className="group relative flex flex-col md:flex-row md:items-center justify-between border-b-2 border-black py-10 md:py-14 px-4 hover:bg-black transition-colors duration-500 cursor-pointer overflow-hidden"
             >
               {/* Floating Gold Hover Overlay */}
-              <div className="absolute inset-0 bg-[#D4AF37]/5 translate-y-full group-hover:translate-y-0 transition-transform duration-700 pointer-events-none"></div>
+              <div className="absolute inset-0 bg-[#2F4B3A]/5 translate-y-full group-hover:translate-y-0 transition-transform duration-700 pointer-events-none"></div>
 
               {/* Number */}
               <div className="text-sm font-black text-black/30 group-hover:text-white/40 transition-colors duration-500 mb-6 md:mb-0 w-16 md:w-24 shrink-0 relative z-10">
@@ -118,7 +118,7 @@ const Services = () => {
                 </div>
                 
                 {/* Circular Arrow Button */}
-                <div className="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-black group-hover:border-[#D4AF37] flex items-center justify-center group-hover:bg-[#D4AF37] transition-all duration-500 shrink-0 self-start">
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-black/20 group-hover:border-[#2F4B3A] flex items-center justify-center group-hover:bg-[#2F4B3A] transition-all duration-500 shrink-0 self-start">
                   <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6 text-black group-hover:text-white group-hover:rotate-45 transition-transform duration-500" />
                 </div>
 
@@ -129,7 +129,7 @@ const Services = () => {
 
         <Link
           href="/services"
-          className="mt-10 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#D4AF37]"
+          className="mt-10 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest underline decoration-[#2F4B3A] decoration-2 underline-offset-4 transition-colors hover:text-[#2F4B3A]"
         >
           View all services <ArrowUpRight className="w-4 h-4" />
         </Link>

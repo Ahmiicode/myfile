@@ -27,7 +27,7 @@ export default function Breadcrumbs({ items }) {
                 <span aria-current="page" className="text-black">{item.name}</span>
               ) : (
                 <>
-                  <Link href={item.href} className="transition-colors hover:text-[#D4AF37]">
+                  <Link href={item.href} className="transition-colors hover:text-[#2F4B3A]">
                     {item.name}
                   </Link>
                   <span aria-hidden="true">/</span>

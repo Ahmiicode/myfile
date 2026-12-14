@@ -21,26 +21,26 @@ export default function ContactPage() {
         Tell me what you want to build and I&apos;ll get back to you with questions and a quotation.
       </PageHero>
 
-      <section className="bg-white px-6 pt-16 md:px-[10%] md:pt-20">
+      <section className="bg-[#F8F6F1] px-6 pt-16 md:px-[10%] md:pt-20">
         <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
           <a
             href={`mailto:${SITE.email}`}
-            className="border border-black/10 bg-[#FAFAFA] p-6 transition-colors hover:border-black"
+            className="border border-black/10 bg-[#F3F0E8] p-6 transition-colors hover:border-black"
           >
-            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">Email</p>
+            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#2F4B3A]">Email</p>
             <p className="break-all text-sm font-bold">{SITE.email}</p>
           </a>
           <a
             href="https://wa.me/923273217355"
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-black/10 bg-[#FAFAFA] p-6 transition-colors hover:border-black"
+            className="border border-black/10 bg-[#F3F0E8] p-6 transition-colors hover:border-black"
           >
-            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">WhatsApp</p>
+            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#2F4B3A]">WhatsApp</p>
             <p className="text-sm font-bold">Chat on WhatsApp</p>
           </a>
-          <div className="border border-black/10 bg-[#FAFAFA] p-6">
-            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">Location</p>
+          <div className="border border-black/10 bg-[#F3F0E8] p-6">
+            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#2F4B3A]">Location</p>
             <p className="text-sm font-bold">Rahim Yar Khan, Pakistan</p>
             <p className="mt-1 text-xs font-medium text-black/50">Working remotely with clients worldwide</p>
           </div>

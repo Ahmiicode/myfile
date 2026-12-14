@@ -50,7 +50,7 @@ export default function RemoteWebDeveloperPage() {
         I'm a freelance full-stack web developer who works remotely with startups and businesses around the world, building websites, online stores, web applications and AI-powered features.
       </PageHero>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-8 text-3xl font-black uppercase leading-[0.95] tracking-tighter md:text-4xl">
             Who I work with
@@ -88,7 +88,7 @@ export default function RemoteWebDeveloperPage() {
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 border-b-2 border-black pb-6 text-3xl font-black uppercase tracking-tighter md:text-4xl">
             How remote collaboration works
@@ -104,13 +104,13 @@ export default function RemoteWebDeveloperPage() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-black uppercase tracking-tighter md:text-4xl">Development process</h2>
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="border-l border-black/10 pl-6">
-                <span className="text-[10px] font-black text-[#D4AF37]">0{i + 1}</span>
+                <span className="text-[10px] font-black text-[#2F4B3A]">0{i + 1}</span>
                 <h3 className="mb-2 mt-2 text-lg font-black">{s.title}</h3>
                 <p className="text-sm font-medium leading-relaxed text-black/60">{s.text}</p>
               </li>
@@ -119,7 +119,7 @@ export default function RemoteWebDeveloperPage() {
         </div>
       </section>
 
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-black uppercase tracking-tighter md:text-4xl">Services available</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +127,7 @@ export default function RemoteWebDeveloperPage() {
               <li key={slug}>
                 <Link
                   href={`/${slug}`}
-                  className="block border border-black/10 bg-white px-5 py-4 text-sm font-bold transition-colors hover:border-black hover:text-[#D4AF37]"
+                  className="block border border-black/10 bg-[#F8F6F1] px-5 py-4 text-sm font-bold transition-colors hover:border-black hover:text-[#2F4B3A]"
                 >
                   {servicePages[slug].name}
                 </Link>
@@ -136,11 +136,11 @@ export default function RemoteWebDeveloperPage() {
           </ul>
           <p className="mt-10 text-sm font-medium text-black/60">
             See examples in the{" "}
-            <Link href="/portfolio" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+            <Link href="/portfolio" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
               portfolio
             </Link>{" "}
             or contact me directly at{" "}
-            <a href={`mailto:${SITE.email}`} className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+            <a href={`mailto:${SITE.email}`} className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
               {SITE.email}
             </a>
             .
@@ -148,7 +148,7 @@ export default function RemoteWebDeveloperPage() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-24">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-24">
         <div className="mx-auto max-w-4xl">
           <FaqGroups groups={[{ title: "Working with a remote developer", items: faqs }]} />
         </div>

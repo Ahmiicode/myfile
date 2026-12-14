@@ -48,7 +48,7 @@ export default function AboutPage() {
       </PageHero>
 
       {/* INTRODUCTION */}
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-28">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-28">
         <div className="mx-auto flex max-w-7xl flex-col gap-14 lg:flex-row lg:gap-20">
           <div className="w-full lg:w-3/5">
             <h2 className="mb-8 text-3xl font-black uppercase leading-[0.95] tracking-tighter md:text-5xl">
@@ -62,7 +62,7 @@ export default function AboutPage() {
               </p>
               <p>
                 My background is in web development and web design. The projects in my{" "}
-                <Link href="/portfolio" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+                <Link href="/portfolio" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
                   portfolio
                 </Link>{" "}
                 range from business websites and online stores to full-stack web applications.
@@ -89,7 +89,7 @@ export default function AboutPage() {
       </section>
 
       {/* TECHNOLOGIES */}
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-28">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-28">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-12 border-b-2 border-black pb-6 text-3xl font-black uppercase tracking-tighter md:text-5xl">
             Technologies I work with
@@ -97,7 +97,7 @@ export default function AboutPage() {
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {technologies.map((t) => (
               <div key={t.group}>
-                <h3 className="mb-4 text-[11px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">{t.group}</h3>
+                <h3 className="mb-4 text-[11px] font-black uppercase tracking-[0.25em] text-[#2F4B3A]">{t.group}</h3>
                 <ul className="space-y-2">
                   {t.items.map((item) => (
                     <li key={item} className="text-sm font-bold text-black/80">{item}</li>
@@ -108,7 +108,7 @@ export default function AboutPage() {
           </div>
           <p className="mt-12 text-sm font-medium text-black/60">
             See how these fit your project on the{" "}
-            <Link href="/services" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+            <Link href="/services" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
               services page
             </Link>
             .
@@ -117,7 +117,7 @@ export default function AboutPage() {
       </section>
 
       {/* APPROACH */}
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-28">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-28">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-12 border-b-2 border-black pb-6 text-3xl font-black uppercase tracking-tighter md:text-5xl">
             How I work
@@ -125,7 +125,7 @@ export default function AboutPage() {
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {approach.map((step, i) => (
               <li key={step.title} className="border-l border-black/10 pl-6">
-                <span className="text-[10px] font-black text-[#D4AF37]">0{i + 1}</span>
+                <span className="text-[10px] font-black text-[#2F4B3A]">0{i + 1}</span>
                 <h3 className="mb-3 mt-2 text-xl font-black">{step.title}</h3>
                 <p className="text-sm font-medium leading-relaxed text-black/60">{step.text}</p>
               </li>
@@ -135,7 +135,7 @@ export default function AboutPage() {
       </section>
 
       {/* WHO I HELP */}
-      <section className="bg-[#FAFAFA] px-6 py-20 md:px-[10%] md:py-28">
+      <section className="bg-[#F3F0E8] px-6 py-20 md:px-[10%] md:py-28">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-10 text-3xl font-black uppercase tracking-tighter md:text-5xl">
             Businesses I help

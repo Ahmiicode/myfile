@@ -26,7 +26,7 @@ export default function BlogPage() {
         Practical guides on websites, online stores and custom software for business owners.
       </PageHero>
 
-      <section className="bg-white px-6 py-20 md:px-[10%] md:py-28">
+      <section className="bg-[#F8F6F1] px-6 py-20 md:px-[10%] md:py-28">
         <div className="mx-auto max-w-7xl">
           {posts.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -35,15 +35,15 @@ export default function BlogPage() {
               ))}
             </div>
           ) : (
-            <div className="mx-auto max-w-xl border border-black/10 bg-[#FAFAFA] p-10 text-center">
+            <div className="mx-auto max-w-xl border border-black/10 bg-[#F3F0E8] p-10 text-center">
               <h2 className="mb-4 text-2xl font-black uppercase tracking-tight">Articles are on the way</h2>
               <p className="mb-8 text-sm font-medium leading-relaxed text-black/60">
                 I&apos;m preparing the first articles. In the meantime, you can browse my{" "}
-                <Link href="/portfolio" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+                <Link href="/portfolio" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
                   portfolio
                 </Link>{" "}
                 or read the{" "}
-                <Link href="/faq" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+                <Link href="/faq" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
                   FAQs
                 </Link>
                 .

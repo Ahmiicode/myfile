@@ -7,7 +7,7 @@ import { ArrowDownRight } from "lucide-react"; // Import this for a sleek arrow
 
 export default function Header() {
   return (
-    <section id="top" className="relative min-h-screen bg-[#FAFAFA] text-black overflow-hidden flex items-center pt-32 pb-24 lg:pt-32 selection:bg-[#D4AF37] selection:text-white">
+    <section id="top" className="relative min-h-screen bg-[#F3F0E8] text-black overflow-hidden flex items-center pt-32 pb-24 lg:pt-32 selection:bg-[#2F4B3A] selection:text-white">
       
       {/* Background Subtle Grid (Optional for depth) */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
@@ -25,7 +25,7 @@ export default function Header() {
             Ahmad Naeem © {new Date().getFullYear()}
           </span>
           <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#2F4B3A]"></div>
             <span className="uppercase text-[9px] md:text-[10px] font-bold tracking-widest text-black/60">
               Available for new projects
             </span>
@@ -63,7 +63,7 @@ export default function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-base md:text-lg text-black/70 font-medium max-w-md leading-relaxed mb-10 pl-4 border-l-2 border-[#D4AF37]"
+              className="text-base md:text-lg text-black/70 font-medium max-w-md leading-relaxed mb-10 pl-4 border-l-2 border-[#2F4B3A]"
             >
               I'm Ahmad Naeem, a freelance web developer building fast Next.js and React websites, Shopify and WordPress stores, and custom business software for clients worldwide.
             </motion.p>
@@ -75,12 +75,12 @@ export default function Header() {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="flex items-center gap-6"
             >
-              <a href="#contact" className="group relative inline-flex items-center justify-center gap-4 bg-black px-8 py-5 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-[#D4AF37] hover:text-black">
+              <a href="#contact" className="group relative inline-flex items-center justify-center gap-4 bg-black px-8 py-5 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-[#2F4B3A] hover:text-black">
                 Let's Talk
                 <ArrowDownRight className="w-4 h-4 group-hover:rotate-[-45deg] transition-transform duration-300" />
               </a>
               
-              <a href="#work" className="text-xs font-bold uppercase tracking-widest text-black hover:text-[#D4AF37] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-px after:bg-black hover:after:bg-[#D4AF37] after:transition-colors">
+              <a href="#work" className="text-xs font-bold uppercase tracking-widest text-black hover:text-[#2F4B3A] transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-px after:bg-black hover:after:bg-[#2F4B3A] after:transition-colors">
                 View Portfolio
               </a>
             </motion.div>
@@ -116,7 +116,7 @@ export default function Header() {
             </div>
 
             {/* Decorative Brutalist Stat Block floating on the side */}
-            <div className="absolute -left-4 md:-left-12 bottom-12 bg-white border border-black p-4 flex flex-col gap-1 shadow-[4px_4px_0_0_#D4AF37] z-20 hidden sm:flex">
+            <div className="absolute -left-4 md:-left-12 bottom-12 bg-white border border-black p-4 flex flex-col gap-1 shadow-[4px_4px_0_0_#2F4B3A] z-20 hidden sm:flex">
               <span className="text-3xl font-black text-black leading-none">100+</span>
               <span className="text-[9px] font-bold uppercase tracking-widest text-black/50">Projects Delivered</span>
             </div>

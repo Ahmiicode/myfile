@@ -22,7 +22,7 @@ export default function PortfolioPage() {
       >
         A selection of projects I&apos;ve built. Click any project to see more details and visit the live site. Need
         something similar? See my{" "}
-        <Link href="/services" className="font-bold text-black underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+        <Link href="/services" className="font-bold text-black underline decoration-[#2F4B3A] decoration-2 underline-offset-4">
           services
         </Link>
         .
