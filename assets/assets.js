@@ -78,8 +78,45 @@ export const assets = {
 
 export const workData = [
   {
+    title: 'Trading Sides — Trading Services Website',
+    description: 'A dark, gold-accented website for a trading brand, featuring an animated network-style hero, services and platforms sections, a live giveaway banner, social links, login, live chat and WhatsApp contact.',
+    bgImage: '/workk-27.png',
+    liveSite: 'https://trading-sides.vercel.app/',
+    category: 'Next.js',
+  },
+  {
+    title: 'Gulf Prime Ride — Private Chauffeur Booking',
+    description: 'A 24/7 private chauffeur and airport transfer website covering Saudi Arabia and cross-border GCC and Jordan routes. Features a multi-step booking form (airport, city, hourly, corporate; one way or round trip), fleet and locations pages, multi-language support and WhatsApp booking.',
+    bgImage: '/workk-26.png',
+    liveSite: 'https://gulfprimerides.vercel.app/',
+    category: 'Next.js',
+  },
+  {
+    title: 'Nevora Labs — Web Engineering & Automation Agency',
+    description: 'Agency website for Nevora Labs, a studio building bespoke full-stack web platforms and autonomous n8n workflows. Features an animated bubble-network hero, a live agent-terminal preview, light/dark mode and a consultation booking flow.',
+    bgImage: '/workk-25.png',
+    liveSite: 'https://www.nevoraalabs.com/',
+    techStack: ['Next.js', 'n8n', 'OpenAI', 'Supabase'],
+    category: 'Next.js',
+  },
+  {
+    title: 'SkillAlign — AI Resume to Job Matching',
+    description: 'An AI-powered resume analyzer where users upload a PDF or Word resume alongside a job description. It extracts verified skills with spaCy, computes scikit-learn TF-IDF cosine similarity for a match score, and surfaces exact skill gaps in seconds.',
+    bgImage: '/workk-24.png',
+    liveSite: 'https://resumse.vercel.app/',
+    techStack: ['Python', 'spaCy', 'scikit-learn', 'PyMuPDF', 'python-docx'],
+    category: 'Full Stack',
+  },
+  {
+    title: 'D.Maxx Global Export — Export & Import Website',
+    description: 'A premium export & import company website for a Mumbai-based trading firm, featuring an elegant serif-driven hero, live shipment tracker, shipping-partner marquee, product and process sections, FAQ, gallery, WhatsApp integration and quote request flow.',
+    bgImage: '/workk-23.png',
+    liveSite: 'https://dmaxxenterprises.lovable.app/',
+    category: 'React',
+  },
+  {
     title: 'Dental Doctor Full Stack Website',
-    description: 'A sleek real estate booking website designed for showcasing properties, with intuitive navigation, filtering, and modern UI components.',
+    description: 'Full-stack website for Hafeez Dental Care, a dental clinic, built with Next.js.',
     bgImage: '/workk-22.png',
     liveSite: 'https://www.hafeezdentalcare.com/',
     category: 'Next.js',

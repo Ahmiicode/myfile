@@ -1,31 +1,12 @@
 'use client';
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { homeFaqs } from "@/lib/faqs";
 
-// SEO Optimized Questions & Answers
-const faqs = [
-  {
-    question: "What types of websites and applications do you build?",
-    answer: "I specialize in developing high-performance custom web applications using Next.js and the MERN stack. I also build conversion-optimized e-commerce stores on Shopify and WordPress.",
-  },
-  {
-    question: "Are your websites optimized for Google SEO?",
-    answer: "Yes, absolutely. Every project I deliver includes technical On-Page SEO, extremely fast page load speeds, and mobile-first responsive design to ensure you rank higher on search engines.",
-  },
-  {
-    question: "How long does it take to complete a project?",
-    answer: "A standard premium landing page takes about 1-2 weeks. More complex full-stack web applications or custom e-commerce platforms can take 4-8 weeks depending on the required features and scale.",
-  },
-  {
-    question: "Do you redesign existing websites?",
-    answer: "Yes. I help businesses upgrade their outdated websites by migrating them to modern technologies like Next.js or headless CMS architectures, vastly improving both speed and user experience.",
-  },
-  {
-    question: "Do you provide ongoing maintenance and support?",
-    answer: "Yes, I offer post-launch support and maintenance packages. This ensures your website stays secure, plugins/packages remain up-to-date, and your platform scales smoothly as your business grows.",
-  },
-];
+// Questions live in lib/faqs.js so the homepage, /faq page and schema stay in sync.
+const faqs = homeFaqs;
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -146,6 +127,12 @@ const FAQ = () => {
               </motion.div>
             );
           })}
+          <Link
+            href="/faq"
+            className="mt-8 self-start text-[11px] font-black uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#D4AF37]"
+          >
+            See all FAQs
+          </Link>
         </div>
 
       </div>

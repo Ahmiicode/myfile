@@ -7,7 +7,7 @@ import { ArrowDownRight } from "lucide-react"; // Import this for a sleek arrow
 
 export default function Header() {
   return (
-    <section className="relative min-h-screen bg-[#FAFAFA] text-black overflow-hidden flex items-center pt-32 pb-24 lg:pt-32 selection:bg-[#D4AF37] selection:text-white">
+    <section id="top" className="relative min-h-screen bg-[#FAFAFA] text-black overflow-hidden flex items-center pt-32 pb-24 lg:pt-32 selection:bg-[#D4AF37] selection:text-white">
       
       {/* Background Subtle Grid (Optional for depth) */}
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
@@ -53,6 +53,10 @@ export default function Header() {
               >
                 Architect
               </span>
+              {/* Visible keyword line inside the H1 (describes the profession) */}
+              <span className="block mt-6 max-w-md text-sm md:text-base font-bold normal-case tracking-normal leading-snug text-black/80">
+                MERN Stack Web Developer Building Modern Websites &amp; Custom Software
+              </span>
             </motion.h1>
 
             <motion.p 
@@ -61,7 +65,7 @@ export default function Header() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-base md:text-lg text-black/70 font-medium max-w-md leading-relaxed mb-10 pl-4 border-l-2 border-[#D4AF37]"
             >
-              I engineer high-performance web applications and e-commerce architectures. Transforming complex MERN logic into seamless, pixel-perfect experiences.
+              I'm Ahmad Naeem, a freelance web developer building fast Next.js and React websites, Shopify and WordPress stores, and custom business software for clients worldwide.
             </motion.p>
 
             {/* Designer-style Buttons */}
@@ -95,7 +99,7 @@ export default function Header() {
               {/* Image with Grayscale to Color hover effect */}
               <Image
                 src={assets.profile_img}
-                alt="Ahmad Naeem"
+                alt="Ahmad Naeem, MERN stack web developer"
                 fill
                 priority
                 className="object-cover object-center grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-in-out group-hover:scale-105" 

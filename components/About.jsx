@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { toolsData } from "@/assets/assets";
 import { motion } from "framer-motion";
 
@@ -22,6 +23,9 @@ const focusAreas = [
     description: "Whether it's a custom MERN application, a Next.js portal, or a Shopify store, I build robust systems that load instantly, handle heavy traffic, and scale effortlessly.",
   },
 ];
+
+// Same order as toolsData in assets/assets.js
+const toolNames = ["VS Code", "Firebase", "MongoDB", "Figma", "Git"];
 
 const About = () => {
   return (
@@ -85,6 +89,12 @@ const About = () => {
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40 mt-1">Independent Engineer</p>
               </div>
             </motion.div>
+            <Link
+              href="/about"
+              className="mt-8 inline-block text-[11px] font-black uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#D4AF37]"
+            >
+              Read more about me
+            </Link>
           </div>
 
           {/* Brutalist Value Proposition (Instead of boring boxes) */}
@@ -129,7 +139,7 @@ const About = () => {
               >
                 <Image
                   src={tool}
-                  alt={`Tech Stack ${index}`}
+                  alt={toolNames[index] ? `${toolNames[index]} logo` : "Tech stack logo"}
                   fill
                   className="object-contain"
                 />

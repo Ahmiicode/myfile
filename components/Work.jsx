@@ -1,30 +1,35 @@
 'use client';
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { workData } from "@/assets/assets";
 
-const categories = ["All", "Next.js", "Shopify", "WordPress"];
+// Tabs are built from the categories that actually exist in workData.
+const categories = ["All", ...new Set(workData.map((p) => p.category))];
 
-const Work = () => {
+const Work = ({ limit, showFilters = true, showHeading = true }) => {
   const [activeTab, setActiveTab] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null); // Modal state
 
-  const filteredProjects = workData.filter(
+  const matchingProjects = workData.filter(
     (project) => activeTab === "All" || project.category === activeTab
   );
+  const filteredProjects = limit ? matchingProjects.slice(0, limit) : matchingProjects;
 
   return (
     <section
-      id="work"
+      id={showHeading ? "work" : undefined}
       className="relative w-full bg-[#FAFAFA] px-0 md:px-6 py-24 md:py-32 text-black md:px-[10%] overflow-hidden selection:bg-[#D4AF37] selection:text-white"
     >
       <div className="mx-auto w-full max-w-7xl">
         
-        {/* HEADER & FILTER TABS (Added horizontal padding for mobile) */}
-        <div className="px-6 md:px-0 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 md:gap-10 border-b-2 border-black pb-10 md:pb-12 mb-10 md:mb-16">
+        {/* HEADER & FILTER TABS */}
+        <div className={`px-6 md:px-0 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 md:gap-10 border-b-2 border-black ${showHeading ? "pb-10 md:pb-12 mb-10 md:mb-16" : "pb-6 mb-10"}`}>
           
+          {showHeading && (
           <div>
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -32,7 +37,7 @@ const Work = () => {
               viewport={{ once: true }}
               className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D4AF37] mb-4 md:mb-6"
             >
-              Case Studies
+              Portfolio
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -46,7 +51,9 @@ const Work = () => {
               </span>
             </motion.h2>
           </div>
+          )}
 
+          {showFilters && (
           <motion.div 
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -71,10 +78,10 @@ const Work = () => {
               </button>
             ))}
           </motion.div>
+          )}
         </div>
 
-        {/* PROJECTS SECTION: Slider on Mobile, Grid on Desktop */}
-        {/* Added custom scrollbar hiding styles inline or via classes if you have a plugin */}
+        {/* PROJECTS SECTION */}
         <motion.div 
           layout 
           className="flex md:grid md:grid-cols-2 gap-6 md:gap-x-12 md:gap-y-20 lg:gap-x-16 lg:gap-y-24 
@@ -88,44 +95,38 @@ const Work = () => {
               return (
                 <motion.div
                   layout
-                  key={project.title}
+                  key={`${project.title}-${project.liveSite}`}
                   initial={{ opacity: 0, scale: 0.95, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9, filter: 'blur(5px)' }}
                   transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
-                  // Mobile: Fixed width (85vw) for slider effect. Desktop: 100% width of grid column.
-                  className="group flex flex-col w-[85vw] md:w-full flex-shrink-0 snap-center md:snap-align-none h-full"
+                  onClick={() => setSelectedProject(project)} // Card click karne par popup khulega
+                  className="group flex flex-col w-[85vw] md:w-full flex-shrink-0 snap-center md:snap-align-none h-full cursor-pointer"
                 >
                   
-                  {/* 🔥 FIXED IMAGE CONTAINER */}
-                  <div className="relative w-full aspect-[4/3] bg-gray-50 overflow-hidden mb-6 md:mb-8 border border-gray-200">
+                  {/* IMAGE CONTAINER */}
+                  <div className="relative w-full aspect-[4/3] bg-gray-50 overflow-hidden mb-6 md:mb-8 border border-black/10 transition-all duration-300 group-hover:border-black">
                     
                     {/* Floating Number */}
-                    <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 text-2xl md:text-3xl font-black text-black/10 select-none">
+                    <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 text-2xl md:text-3xl font-black text-black/15 select-none">
                       /{num}
                     </div>
                     
-                    {/* FIXED IMAGE */}
+                    {/* PROJECT IMAGE */}
                     <Image
                       src={project.bgImage}
-                      alt={project.title}
+                      alt={`${project.title} – website screenshot`}
                       fill
-                      className="object-contain p-6 md:p-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none md:pointer-events-auto"
+                      sizes="(min-width: 768px) 45vw, 85vw"
+                      className="object-contain p-6 md:p-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
                     />
                     
-                    {/* Hover Launch Button (Desktop only hover effect, Mobile shows link below) */}
-                    {project.liveSite && (
-                      <a 
-                        href={project.liveSite} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="hidden md:flex absolute inset-0 items-center justify-center bg-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm z-20"
-                      >
-                        <span className="flex items-center gap-3 bg-black px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-black transition-colors shadow-xl">
-                          Launch Site <ArrowUpRight className="w-4 h-4" />
-                        </span>
-                      </a>
-                    )}
+                    {/* Hover Overlay Prompt */}
+                    <div className="absolute inset-0 items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] z-20 hidden md:flex">
+                      <span className="flex items-center gap-3 bg-black px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-black transition-colors shadow-2xl">
+                        Quick Inspect <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
                   </div>
 
                   {/* Content Container */}
@@ -159,24 +160,23 @@ const Work = () => {
                       </div>
                     )}
 
-                    {/* Mobile Only Live Link */}
-                    {project.liveSite && (
-                      <a
-                        href={project.liveSite}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="md:hidden mt-5 flex items-center justify-between gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-white bg-black px-5 py-3 w-full active:scale-95 transition-transform"
-                      >
-                        View Live Project <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    )}
-
                   </div>
                 </motion.div>
               );
             })}
           </AnimatePresence>
         </motion.div>
+
+        {limit && matchingProjects.length > limit && (
+          <div className="mt-14 px-6 md:px-0">
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-3 border border-black px-8 py-4 text-xs font-bold uppercase tracking-widest transition-colors hover:bg-black hover:text-white"
+            >
+              View all {matchingProjects.length} projects <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
@@ -192,6 +192,99 @@ const Work = () => {
         )}
 
       </div>
+
+      {/* 🔥 INTERACTIVE POPUP MODAL (ON CLICK) 🔥 */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 md:p-6 backdrop-blur-md"
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 30 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 30 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()} // Modal ke andar click karne se close na ho
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-black/20 bg-white p-6 md:p-10 shadow-2xl text-black"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center bg-black text-white transition-all hover:bg-[#D4AF37] hover:text-black z-30"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Category & Title */}
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#D4AF37] mb-2">
+                {selectedProject.category} Case Study
+              </p>
+              <h3 className="text-3xl md:text-4xl font-black tracking-tight uppercase">
+                {selectedProject.title}
+              </h3>
+
+              {/* Modal Preview Image */}
+              <div className="relative mt-6 h-64 md:h-80 w-full bg-gray-50 border border-black/10 overflow-hidden">
+                <Image
+                  src={selectedProject.bgImage}
+                  alt={`${selectedProject.title} – website screenshot`}
+                  fill
+                  className="object-contain p-6"
+                />
+              </div>
+
+              {/* Details & Overview */}
+              <div className="mt-8 space-y-6">
+                <div>
+                  <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-black/40 mb-2">
+                    Project Overview
+                  </h4>
+                  <p className="text-sm md:text-base font-medium leading-relaxed text-black/80">
+                    {selectedProject.description}
+                  </p>
+                </div>
+
+                {/* Tech Stack */}
+                {selectedProject.techStack && (
+                  <div>
+                    <h5 className="text-[11px] font-black uppercase tracking-[0.2em] text-black/40 mb-3">
+                      Technologies & Stack
+                    </h5>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.techStack.map((tech) => (
+                        <span key={tech} className="bg-gray-100 border border-black/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-black">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom Action Link */}
+              {selectedProject.liveSite && (
+                <div className="mt-10 pt-6 border-t border-black/10 flex justify-end">
+                  <a
+                    href={selectedProject.liveSite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-3 bg-black px-8 py-4 text-xs font-black uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-black transition-all shadow-xl w-full sm:w-auto"
+                  >
+                    <span>Launch Live Project</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
+
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </section>
   );
 };

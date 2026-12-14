@@ -1,6 +1,7 @@
 import { Outfit, Ovo } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
+import { SITE } from "@/lib/seo";
+import SiteChrome from "@/components/SiteChrome";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -13,17 +14,40 @@ const ovo = Ovo({
 });
 
 export const metadata = {
-  title: "Builds by Ahmad | Next.js & MERN Stack Developer",
-  description: "Independent full-stack developer in Pakistan specializing in Next.js, MERN stack, Shopify, and WordPress. I build high-converting web applications.",
-  keywords: ["Next.js developer", "MERN stack freelancer", "Shopify expert", "Web developer in Pakistan"],
-  metadataBase: new URL('https://www.buildsbyahmad.online'),
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: SITE.title,
+    template: `%s | ${SITE.brand}`,
+  },
+  description: SITE.description,
+  applicationName: SITE.brand,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  openGraph: {
+    type: "website",
+    url: SITE.url,
+    siteName: SITE.brand,
+    title: SITE.title,
+    description: SITE.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   verification: {
     google: "TQEuVEvMlw2cxImgtF_ePMd8Y_KsExTgVIpvDiHwNTY",
-  },
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -58,15 +82,10 @@ export default function RootLayout({ children }) {
 
         {/* MAIN CONTENT */}
         <div className="relative z-10">
-          {children}
+          {/* Navbar/Footer/WhatsApp live in SiteChrome; the homepage uses its own header and floating nav */}
+          <SiteChrome>{children}</SiteChrome>
         </div>
 
-        {/* AI CHAT WIDGET */}
-        <Script
-          src="https://cdn.zanderio.ai/widget/loader.js"
-          data-id="wdg_7YQM9CZSU9lSqIucZUdrvnnw"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

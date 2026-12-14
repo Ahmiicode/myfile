@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { submitContact } from "@/lib/submitContact";
 
 const Contact = () => {
   const [result, setResult] = useState("");
@@ -9,38 +10,15 @@ const Contact = () => {
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    const formData = new FormData(event.target);
-    
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const message = formData.get("message");
+    const form = event.target;
+    const formData = new FormData(form);
 
-    if (contactMethod === "whatsapp") {
-      const phoneNumber = "923273217355"; 
-      const text = `Hi Ahmad, I am ${name}.%0A%0AEmail: ${email}%0A%0AProject Details:%0A${message}`;
-      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
-      
-      window.open(whatsappUrl, "_blank");
-      setResult("Redirecting to WhatsApp... 🚀");
-      event.target.reset();
-    } else {
-      setResult("Sending...");
-      formData.append("access_key", "62cc866d-0c97-4530-8383-4a3b40aaff56");
+    if (contactMethod !== "whatsapp") setResult("Sending...");
+    const outcome = await submitContact(formData, contactMethod);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setResult("Message sent successfully 🚀");
-        event.target.reset();
-      } else {
-        setResult("Something went wrong");
-      }
-    }
+    if (outcome.whatsappUrl) window.open(outcome.whatsappUrl, "_blank");
+    setResult(outcome.message);
+    if (outcome.ok) form.reset();
   };
 
   return (
@@ -108,8 +86,10 @@ const Contact = () => {
         {/* INPUTS - Clean Professional Placeholders */}
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Your Name</label>
+            <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-widest text-gray-500">Your Name</label>
             <input
+              id="contact-name"
+              autoComplete="name"
               type="text"
               name="name"
               required
@@ -119,8 +99,10 @@ const Contact = () => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Your Email</label>
+            <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-widest text-gray-500">Your Email</label>
             <input
+              id="contact-email"
+              autoComplete="email"
               type="email"
               name="email"
               required
@@ -131,8 +113,21 @@ const Contact = () => {
         </div>
 
         <div className="mt-6 flex flex-col gap-2">
-          <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Project Details</label>
+          <label htmlFor="contact-subject" className="text-xs font-bold uppercase tracking-widest text-gray-500">Subject</label>
+          <input
+            id="contact-subject"
+            type="text"
+            name="subject"
+            required
+            placeholder="e.g. New Shopify store, custom CRM"
+            className="rounded-none border border-gray-200 bg-white px-5 py-4 text-sm outline-none transition-all focus:border-black focus:ring-0"
+          />
+        </div>
+
+        <div className="mt-6 flex flex-col gap-2">
+          <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-widest text-gray-500">Project Details</label>
           <textarea
+            id="contact-message"
             rows="5"
             name="message"
             required

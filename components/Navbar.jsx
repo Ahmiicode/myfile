@@ -1,19 +1,27 @@
 'use client';
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react"; // Import Lucide icons
 
 const Navbar = () => {
   const [isScroll, setIsScroll] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const navLinks = [
-    { name: "Home", href: "#top" },
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Work", href: "#work" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Portfolio", href: "/portfolio" },
+    { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/contact" },
   ];
+
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,10 +60,11 @@ const Navbar = () => {
             }`}
           >
             {/* LOGO - Editorial Style */}
-            <a
-              href="#top"
+            <Link
+              href="/"
               className="group flex items-center gap-1 z-[101]"
               onClick={() => setIsMenuOpen(false)}
+              aria-label="Builds By Ahmad – home"
             >
               <div className="text-xl md:text-2xl font-black tracking-tighter text-black uppercase flex items-center">
                 Builds
@@ -63,20 +72,27 @@ const Navbar = () => {
                   byahmad.
                 </span>
               </div>
-            </a>
+            </Link>
 
             {/* DESKTOP LINKS */}
-            <div className="hidden md:flex items-center gap-10">
+            <div className="hidden md:flex items-center gap-6 lg:gap-10">
               {navLinks.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
-                  className="group relative text-[10px] font-bold uppercase tracking-[0.2em] text-black/60 transition-colors hover:text-black"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`group relative text-[10px] font-bold uppercase tracking-[0.2em] transition-colors hover:text-black ${
+                    isActive(item.href) ? "text-black" : "text-black/60"
+                  }`}
                 >
                   {item.name}
-                  {/* Minimal Gold Underline on Hover */}
-                  <span className="absolute -bottom-2 left-0 h-[2px] w-0 bg-[#D4AF37] transition-all duration-300 group-hover:w-full" />
-                </a>
+                  {/* Minimal Gold Underline (full width when active) */}
+                  <span
+                    className={`absolute -bottom-2 left-0 h-[2px] bg-[#D4AF37] transition-all duration-300 group-hover:w-full ${
+                      isActive(item.href) ? "w-full" : "w-0"
+                    }`}
+                  />
+                </Link>
               ))}
             </div>
 
@@ -84,15 +100,15 @@ const Navbar = () => {
             <div className="flex items-center gap-6 z-[101]">
               
               {/* CTA BUTTON - Sharp Agency Look */}
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`hidden md:flex items-center gap-2 border border-black px-6 py-3 text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${
                   isMenuOpen ? "bg-white text-black" : "bg-black text-white hover:bg-[#D4AF37] hover:border-[#D4AF37] hover:text-black"
                 }`}
               >
-                Let's Talk <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+                Let&apos;s Work Together <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
 
               {/* MOBILE MENU BUTTON */}
               <button
@@ -117,12 +133,12 @@ const Navbar = () => {
             animate={{ opacity: 1, clipPath: "circle(150% at 100% 0)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at 100% 0)" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[90] flex flex-col justify-center bg-[#050505] px-6 py-24 md:hidden"
+            className="fixed inset-0 z-[90] flex flex-col justify-center overflow-y-auto bg-[#050505] px-6 py-24 md:hidden"
           >
             {/* Subtle Texture for Premium feel */}
             <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
 
-            <div className="relative z-10 flex flex-col gap-6 mt-12">
+            <div className="relative z-10 flex flex-col gap-3 sm:gap-5 mt-8">
               <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.4em] mb-4">
                 Navigation
               </span>
@@ -134,16 +150,17 @@ const Navbar = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
                 >
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="group text-5xl sm:text-6xl font-black tracking-tighter text-white uppercase flex items-center gap-4 transition-colors"
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`group text-4xl sm:text-6xl font-black tracking-tighter uppercase flex items-center gap-4 transition-colors ${isActive(item.href) ? "text-[#D4AF37]" : "text-white"}`}
                   >
                     {/* Hover Outline Effect */}
                     <span className="group-active:text-transparent group-active:stroke-text transition-all duration-300" style={{ WebkitTextStroke: '1px white' }}>
                       {item.name}
                     </span>
-                  </a>
+                  </Link>
                 </motion.div>
               ))}
 
@@ -151,15 +168,15 @@ const Navbar = () => {
                 initial={{ opacity: 0, x: -40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6 }}
-                className="mt-12"
+                className="mt-8"
               >
-                <a
-                  href="#contact"
+                <Link
+                  href="/contact"
                   onClick={() => setIsMenuOpen(false)}
                   className="inline-flex items-center gap-3 border border-[#D4AF37] text-[#D4AF37] px-8 py-5 font-bold uppercase tracking-widest text-[11px] hover:bg-[#D4AF37] hover:text-black transition-colors duration-300"
                 >
-                  Start a Project <ArrowUpRight className="w-4 h-4" />
-                </a>
+                  Let&apos;s Work Together <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </motion.div>
               
               {/* Contact Info Footer inside Menu */}
@@ -167,10 +184,10 @@ const Navbar = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="mt-16 border-t border-white/10 pt-8"
+                className="mt-10 border-t border-white/10 pt-8"
               >
                 <p className="text-[9px] font-bold text-white/30 uppercase tracking-[0.3em] mb-2">Direct Line</p>
-                <a href="mailto:hello@buildsbyahmad.com" className="text-white text-sm hover:text-[#D4AF37] transition-colors">hello@buildsbyahmad.com</a>
+                <a href="mailto:ahmednaeem0710@gmail.com" className="text-white text-sm hover:text-[#D4AF37] transition-colors">ahmednaeem0710@gmail.com</a>
               </motion.div>
             </div>
           </motion.div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -125,6 +126,13 @@ const Services = () => {
             </motion.div>
           ))}
         </div>
+
+        <Link
+          href="/services"
+          className="mt-10 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#D4AF37]"
+        >
+          View all services <ArrowUpRight className="w-4 h-4" />
+        </Link>
 
       </div>
     </section>
