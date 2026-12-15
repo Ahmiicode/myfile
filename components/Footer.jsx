@@ -23,7 +23,7 @@ const markets = [
 const socials = [
   { name: "GitHub", url: "https://github.com/Ahmiicode" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/ahmad-naeem-b94151326/" },
-  { name: "Instagram", url: "https://www.instagram.com/__codewith.ahmad/profilecard" },
+  { name: "Instagram", url: "https://www.instagram.com/buildsbyahmad/" },
 ];
 
 // Minimal footer: brand + email, page links, socials, copyright.

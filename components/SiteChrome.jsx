@@ -9,7 +9,7 @@ export default function SiteChrome({ children }) {
       <SiteHeader />
       {children}
       <Footer />
-      <WhatsAppButton className="bottom-6 left-6" />
+      <WhatsAppButton />
     </>
   );
 }

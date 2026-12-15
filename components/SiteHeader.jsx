@@ -37,7 +37,7 @@ export default function SiteHeader() {
         <div className="flex items-start justify-between">
           <Link href="/" aria-label="Builds By Ahmad – home" className="block" onClick={() => setOpen(false)}>
             <span className="block text-2xl font-semibold tracking-tight text-black md:text-3xl" style={{ fontFamily: "var(--font-serif), Georgia, serif" }}>
-              Builds<span className="italic text-[#2F4B3A]">By</span>Ahmad
+              Builds By Ahmad
             </span>
             <span className="mt-0.5 block text-sm text-black/55 md:text-base">
               Full-stack &amp; AI-powered web development
