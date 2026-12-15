@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
-import { assets } from "@/assets/assets";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -75,13 +74,13 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="w-full lg:w-2/5">
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden bg-black/5">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl bg-[#F3F0E8]">
               <Image
-                src={assets.profile_img}
+                src="/ahmad-cutout.webp"
                 alt="Portrait of Ahmad Naeem, MERN stack web developer"
                 fill
                 sizes="(min-width: 1024px) 30vw, 80vw"
-                className="object-cover object-center"
+                className="object-contain object-bottom"
               />
             </div>
           </div>
