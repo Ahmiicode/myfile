@@ -2,19 +2,21 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import BlogCard from "@/components/BlogCard";
 import CtaBand from "@/components/CtaBand";
-import { posts } from "@/lib/blog";
+import { getPublishedPosts } from "@/lib/blogData";
 import { pageMeta } from "@/lib/seo";
 
-// Kept out of search results until the first real articles are published.
+// Statically served; rebuilt at most hourly, and immediately after a change in the admin.
+export const revalidate = 3600;
+
 export const metadata = pageMeta({
   title: "Web Development Blog",
   description:
     "Practical articles on web development, Next.js, Shopify, WordPress and custom software for business owners, by Ahmad Naeem.",
   path: "/blog",
-  noindex: posts.length === 0,
 });
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublishedPosts();
   return (
     <main>
       <PageHero

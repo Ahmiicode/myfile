@@ -1,28 +1,32 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
-import RichText from "@/components/RichText";
-import { posts, getPost } from "@/lib/blog";
+import CoverImage from "@/components/CoverImage";
+import Markdown from "@/components/Markdown";
+import { getPublishedPost, getPublishedPosts } from "@/lib/blogData";
 import { SITE, pageMeta, faqJsonLd } from "@/lib/seo";
 
-export const dynamicParams = false;
+// Statically served; rebuilt at most hourly, and immediately after a change in the admin.
+export const revalidate = 3600;
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getPublishedPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPublishedPost(slug);
   if (!post) return {};
-  return pageMeta({ title: post.metaTitle, description: post.excerpt, path: `/blog/${post.slug}` });
+  return pageMeta({ title: post.metaTitle, description: post.metaDescription, path: `/blog/${post.slug}` });
 }
+
+// Keeps "</script>" in post text from ending the JSON-LD tag early.
+const json = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPublishedPost(slug);
   if (!post) notFound();
 
   const jsonLd = {
@@ -31,14 +35,14 @@ export default async function BlogPostPage({ params }) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated,
     mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
-    image: `${SITE.url}${post.image || "/opengraph-image"}`,
+    image: post.image.startsWith("http") ? post.image : `${SITE.url}${post.image || "/opengraph-image"}`,
     author: { "@type": "Person", name: SITE.name, url: SITE.url },
     publisher: { "@type": "Person", name: SITE.name, url: SITE.url },
   };
 
-  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const more = (await getPublishedPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <main>
@@ -54,37 +58,26 @@ export default async function BlogPostPage({ params }) {
         <div className="mx-auto max-w-3xl">
           {post.image && (
             <div className="relative mb-10 aspect-video overflow-hidden rounded-2xl bg-black/5">
-              <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+              <CoverImage src={post.image} alt={post.imageAlt} priority sizes="(min-width: 768px) 768px, 100vw" />
             </div>
           )}
-          <div className="mb-12 border border-black/20 bg-[#F3F0E8] p-6 shadow-sm">
-            <h2 className="mb-3 text-xs font-black uppercase tracking-[0.3em]">Key takeaways</h2>
-            <ul className="list-disc space-y-2 pl-5 text-sm font-medium leading-relaxed text-black/75">
-              {post.takeaways.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
+
+          {post.takeaways.length > 0 && (
+            <div className="mb-12 border border-black/20 bg-[#F3F0E8] p-6 shadow-sm">
+              <h2 className="mb-3 text-xs font-black uppercase tracking-[0.3em]">Key takeaways</h2>
+              <ul className="list-disc space-y-2 pl-5 text-sm font-medium leading-relaxed text-black/75">
+                {post.takeaways.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mb-10">
+            <Markdown>{post.content}</Markdown>
           </div>
 
-          {post.sections.map((s) => (
-            <section key={s.heading} className="mb-10">
-              <h2 className="mb-4 text-2xl font-black tracking-tight md:text-3xl">{s.heading}</h2>
-              {s.paragraphs.map((p) => (
-                <p key={p} className="mb-4 text-base font-medium leading-relaxed text-black/70">
-                  <RichText text={p} />
-                </p>
-              ))}
-              {s.list && (
-                <ul className="list-disc space-y-2 pl-5 text-base font-medium leading-relaxed text-black/70">
-                  {s.list.map((li) => (
-                    <li key={li}>{li}</li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          ))}
-
-          {post.faqs && (
+          {post.faqs.length > 0 && (
             <section className="mb-10">
               <h2 className="mb-4 text-2xl font-black tracking-tight md:text-3xl">Frequently asked questions</h2>
               {post.faqs.map((f) => (
@@ -96,7 +89,7 @@ export default async function BlogPostPage({ params }) {
             </section>
           )}
 
-          {post.sources && (
+          {post.sources.length > 0 && (
             <section className="border-t border-black/10 pt-6 text-sm text-black/60">
               <p className="mb-2 font-semibold">Price sources (checked {post.date})</p>
               <ul className="list-disc space-y-1 pl-5">
@@ -131,9 +124,9 @@ export default async function BlogPostPage({ params }) {
       )}
 
       <CtaBand />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {post.faqs && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(post.faqs)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(jsonLd) }} />
+      {post.faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(faqJsonLd(post.faqs)) }} />
       )}
     </main>
   );

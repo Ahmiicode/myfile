@@ -1,3 +1,4 @@
+import PublicOnly from "@/components/PublicOnly";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -6,10 +7,12 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 export default function SiteChrome({ children }) {
   return (
     <>
-      <SiteHeader />
+      <PublicOnly><SiteHeader /></PublicOnly>
       {children}
-      <Footer />
-      <WhatsAppButton />
+      <PublicOnly>
+        <Footer />
+        <WhatsAppButton />
+      </PublicOnly>
     </>
   );
 }

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
+import CoverImage from "@/components/CoverImage";
 
-// Reusable card for the blog listing. Used once real posts exist (see lib/blog.js).
+// Reusable card for the blog listing. Used once real posts exist (published from /admin07).
 export default function BlogCard({ post }) {
   return (
     <article className="group relative flex h-full cursor-pointer flex-col border border-black/10 bg-white p-6 transition-colors duration-300 hover:border-black md:p-8">
       {post.image && (
         <div className="relative mb-5 aspect-video overflow-hidden bg-black/5">
-          <Image src={post.image} alt={post.imageAlt} fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <CoverImage src={post.image} alt={post.imageAlt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw" />
         </div>
       )}
       <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#2F4B3A]">
