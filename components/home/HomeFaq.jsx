@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { Section, TextLink } from "@/components/home/Section";
 import { homeFaqs } from "@/lib/faqs";
 
@@ -10,7 +11,7 @@ export default function HomeFaq() {
           <details key={f.question} className="group py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-black md:text-xl [&::-webkit-details-marker]:hidden">
               <span className="font-medium">{f.question}</span>
-              <span aria-hidden="true" className="text-2xl text-[#2F4B3A] transition-transform group-open:rotate-45">+</span>
+              <Plus aria-hidden="true" className="h-5 w-5 shrink-0 text-[#2F4B3A] transition-transform group-open:rotate-45" />
             </summary>
             <p className="mt-3 max-w-3xl text-base leading-relaxed text-black/65">{f.answer}</p>
           </details>

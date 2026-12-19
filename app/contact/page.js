@@ -37,7 +37,8 @@ export default function ContactPage() {
             className="border border-black/10 bg-[#F3F0E8] p-6 transition-colors hover:border-black"
           >
             <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#2F4B3A]">WhatsApp</p>
-            <p className="text-sm font-bold">Chat on WhatsApp</p>
+            <p className="text-sm font-bold">+92 327 3217355</p>
+            <p className="mt-1 text-xs font-medium text-black/50">Call or chat on WhatsApp</p>
           </a>
           <div className="border border-black/10 bg-[#F3F0E8] p-6">
             <p className="mb-2 text-[10px] font-black uppercase tracking-[0.25em] text-[#2F4B3A]">Location</p>

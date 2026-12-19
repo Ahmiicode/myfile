@@ -115,7 +115,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
                     {/* PROJECT IMAGE */}
                     <Image
                       src={project.bgImage}
-                      alt={`${project.title} – website screenshot`}
+                      alt={`${project.title.split(" — ")[0]} preview`}
                       fill
                       sizes="(min-width: 768px) 45vw, 85vw"
                       className="object-contain p-6 md:p-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
@@ -231,7 +231,7 @@ const Work = ({ limit, showFilters = true, showHeading = true }) => {
               <div className="relative mt-6 h-64 md:h-80 w-full bg-[#F3F0E8] border border-black/10 overflow-hidden">
                 <Image
                   src={selectedProject.bgImage}
-                  alt={`${selectedProject.title} – website screenshot`}
+                  alt={`${selectedProject.title.split(" — ")[0]} preview`}
                   fill
                   className="object-contain p-6"
                 />

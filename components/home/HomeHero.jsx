@@ -75,7 +75,7 @@ export default function HomeHero() {
             width={760}
             height={960}
             priority
-            sizes="(min-width: 1024px) 380px, 80vw"
+            sizes="(min-width: 1024px) 340px, (min-width: 432px) 384px, 90vw"
             className="relative z-10 h-auto w-full drop-shadow-[0_18px_30px_rgba(31,58,45,0.18)] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
           />
         </motion.div>

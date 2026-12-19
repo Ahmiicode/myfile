@@ -1,6 +1,8 @@
 import HomeHero from "@/components/home/HomeHero";
 import HomeAbout from "@/components/home/HomeAbout";
 import HomeServices from "@/components/home/HomeServices";
+import HomePricing from "@/components/home/HomePricing";
+import HomeHighlights from "@/components/home/HomeHighlights";
 import HomeWho from "@/components/home/HomeWho";
 import HomeVideos from "@/components/home/HomeVideos";
 import HomeWork from "@/components/home/HomeWork";
@@ -19,7 +21,9 @@ export default function Home() {
       <HomeHero />
       <HomeAbout />
       <HomeServices />
+      <HomePricing />
       <HomeWork />
+      <HomeHighlights />
       <HomeVideos />
       <HomeWho />
       {/* Reviews section stays hidden until genuine client reviews are available (components/Reviews.jsx) */}

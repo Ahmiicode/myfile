@@ -1,3 +1,5 @@
+import { Plus } from "lucide-react";
+
 // Server-rendered FAQ list using native <details>, so all answers are in the HTML.
 export default function FaqGroups({ groups }) {
   return (
@@ -14,12 +16,7 @@ export default function FaqGroups({ groups }) {
                   <h3 className="text-lg font-black tracking-tight transition-colors group-open:text-[#2F4B3A] md:text-xl">
                     {faq.question}
                   </h3>
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-2xl font-black leading-none transition-transform duration-300 group-open:rotate-45"
-                  >
-                    +
-                  </span>
+                  <Plus aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform duration-300 group-open:rotate-45" />
                 </summary>
                 <p className="pb-8 pr-10 text-base font-medium leading-relaxed text-black/70">{faq.answer}</p>
               </details>

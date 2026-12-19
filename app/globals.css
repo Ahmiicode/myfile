@@ -39,3 +39,8 @@ h1 *, h2 *, h3 *, h4 * { font-family: inherit; }
 html {
   background: var(--cream);
 }
+
+/* Smooth in-page jumps such as the hero's #work link. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

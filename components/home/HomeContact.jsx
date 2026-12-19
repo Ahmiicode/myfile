@@ -9,6 +9,12 @@ export default function HomeContact() {
       title="Let's work together"
       intro="Tell me about your project and I'll reply with questions and a quotation."
     >
+      <p className="mb-6 text-lg text-black">
+        Prefer to call or WhatsApp?{" "}
+        <a href="tel:+923273217355" className="font-semibold underline decoration-[#2F4B3A] underline-offset-4">
+          +92 327 3217355
+        </a>
+      </p>
       <div className="flex flex-wrap items-center gap-4">
         <Link
           href="/contact"

@@ -18,7 +18,7 @@ export default function HomeWork() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-black/10 bg-white">
                   <Image
                     src={p.bgImage}
-                    alt={`${p.title} – website screenshot`}
+                    alt={`${name} preview`}
                     fill
                     sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
                     className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"

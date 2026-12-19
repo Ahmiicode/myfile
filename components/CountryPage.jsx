@@ -37,6 +37,8 @@ export default function CountryPage({ slug, page }) {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <h3 className="mb-4 mt-12 text-2xl">{page.local.heading}</h3>
+          <p className="text-base font-medium leading-relaxed text-black/70 md:text-lg">{page.local.text}</p>
         </div>
       </section>
 

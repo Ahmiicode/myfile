@@ -26,7 +26,7 @@ export default function RelatedProjects({ titles = [] }) {
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-50">
                 <Image
                   src={p.bgImage}
-                  alt={`${p.title} – website screenshot`}
+                  alt={`${p.title.split(" — ")[0]} preview`}
                   fill
                   sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
                   className="object-contain p-3"

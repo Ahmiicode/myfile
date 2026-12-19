@@ -3,6 +3,8 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // No 3840px variants: nothing on the site is displayed anywhere near that wide.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       { protocol: "https", hostname: "upload.wikimedia.org" },
     ],
